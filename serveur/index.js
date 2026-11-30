@@ -12,6 +12,7 @@ app.use(express.json());
 //pour dire a express dutiliser module 'cors' pour eviter blocage de secu des requets , par navigateur
 app.use(cors_());
 
+
 // config DU SERVEUR EXPRESS, quand on ECOUTE les requetes "post" recu par notre serveur express/node js (en provenace du front react)
 //'/api ...' = adresse/url de la requete
 //req = objet contenant requete entier envoye par client
@@ -61,7 +62,24 @@ app.post('/api/preset', (req,res) => {
 
     });
 
-    
+
+    /// config DU SERVEUR EXPRESS, quand on ECOUTE les requetes "post" recu par notre serveur express/node js (en provenace du front react)
+    //'/api ...' = adresse/url de la requete
+    app.get('/api/presets', (req, res) => {
+        // 1. Lire le fichier presets.json
+        fs.readFile('./presets.json', 'utf8', (err, data) => {
+            if (err) {
+                return res.status(500).json({ erreur: "Erreur lors de la lecture des presets" });
+            }
+            
+            dataParsed = JSON.parse(data);
+            // 2. Renvoyer les données au client React
+            res.status(200).json(dataParsed); // code http 200 = get lecture réussie
+            console.log("Envoi preset vers front, terminé !");
+            
+        });
+    });
+        
 // pour garder serveur node allume et ecouté les requetes sur ce port
 app.listen(PORT, () => {
     console.log(`Serveur Node.js démarré sur http://localhost:${PORT}`);

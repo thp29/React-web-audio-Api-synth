@@ -20,6 +20,11 @@ export const MiniSynthe = () => { // composant "react" , qui renvoie du jsx (psu
     const [etat, setEtat] = useState<etatSynth>(etatInitSynth); // fonction react qu on appelle avec param defaut "etatinitsynth" ici ! et retourne valeur de cet etat passe en param et une fonction pour changer cette donnee
     const [msgSauvegarde, setMsgSave]=useState<string>("");
 
+    // use state "tabListePresets" , pour stocker la liste de tous tes presets enregistrés, quon utilise dans user ref qui utilise HTTP GET!
+    const [tabListePresets, setListePresets]=useState<any[]>([]);
+
+    // use state pour maj dans liste deroulante, de quel preset est selectionné
+    const [presetSelectionne, setPresetSel] = useState("");
 
     //Zone 1.1 les references audio (via userRef)
     const ctxWebAudioAPIRef = useRef <AudioContext | null>(null); // "audio context", de web audio API, = source clock pour audio et "calculs" audio -> ici = reference vers ojbet "moteur audio"
@@ -308,6 +313,39 @@ export const MiniSynthe = () => { // composant "react" , qui renvoie du jsx (psu
     };
 
 
+    // use effect, qui se "lance", au démarre du composan "miniSynthé"
+    // Pour récupérer liste presets (provenant du json de sauvegarde local), avec requet HTTP "GET"
+     useEffect(() => {
+
+        const getPresetsSaved = async () => 
+        {
+            try 
+            { 
+                // fetch va dans "catch", que si coupure reseau !
+                //  FETCH ,  effectue une requête GET par défaut  lorsqu'on lui passe uniquement une URL !
+                const reponseServeur = await fetch('http://localhost:3001/api/presets');
+
+                if (!reponseServeur.ok) 
+                {
+                throw new Error ('erreur : ' + reponseServeur.status); // forcer a aller dans bloc catch, si erreur serveur et serveur pas "eteint ou deco"!
+                }
+
+                // Conversion de la réponse en JSON
+                const presetsSavedJson = await reponseServeur.json();
+                setListePresets(presetsSavedJson);
+            }
+            catch(erreur)
+            {
+                console.error("Echec de la récupération des presets sauvegardé; Erreur : "+ erreur);
+            }
+        };
+
+        getPresetsSaved();
+
+        } , []); // 3. Le tableau vide [] signifie : "exécute ce bloc une seule fois au chargement"
+   
+
+        
 
     // ZONE 3 : Le rendu visuel (l'équivalent du HTML)
     // {} dans les accolades en JSX = -> code javascript
@@ -433,6 +471,26 @@ export const MiniSynthe = () => { // composant "react" , qui renvoie du jsx (psu
             {/*affichage sauvegarde réussie ou pas*/}
            <p>{msgSauvegarde}
                 </p>
+
+            <section>
+                <label> Parcourir la liste des presets sauvegardés</label> 
+                
+                {/* dans liste deroulante de presets, une fois sel par user, on maj usstate preset selectionne et on l'affiche => son "id" dans la liste déroulante */ }
+                <select value={presetSelectionne} onChange={(e) => (setPresetSel(e.target.value))}>
+                <option value="" disabled>
+                Choisir un preset
+                </option>
+                {
+                    tabListePresets.map( (presetLu) => 
+                    (
+                       <option key={presetLu.id} value={presetLu.id}>
+                        {presetLu.id}
+                        </option>  
+                    ))
+                }
+                </select>
+                <button> Charger le preset choisi</button>
+             </section>
         </main>
     );
 
