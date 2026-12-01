@@ -25,7 +25,7 @@
  
 
 **Capture d'écran de la web app actuelle**
-(./src/assets/img/apercu_web_synthe.png)
+![Capture d'écran de la web app actuelle](./src/assets/img/apercu_web_synthe.png)
 
 
 
