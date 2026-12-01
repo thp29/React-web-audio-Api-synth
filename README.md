@@ -24,6 +24,10 @@
 	-**Prise en compte de la charge cognitive** : Limitation des stimulations visuelles superflues, design minimaliste et "sombre".
  
 
+**Capture d'écran de la web app actuelle**
+(./src/assets/img/apercu_web_synthe.png)
+
+
 
 ## Architecture technique
 
