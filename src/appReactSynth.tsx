@@ -472,7 +472,7 @@ export const MiniSynthe = () => { // composant "react" , qui renvoie du jsx (psu
            <p>{msgSauvegarde}
                 </p>
 
-            <section>
+            <section className="sel-presets">
                 <label> Parcourir la liste des presets sauvegardés</label> 
                 
                 {/* dans liste deroulante de presets, une fois sel par user, on maj usstate preset selectionne et on l'affiche => son "id" dans la liste déroulante */ }
